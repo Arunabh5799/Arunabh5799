@@ -128,32 +128,45 @@ function squareGrid(x, y, cols, rows, size, gap, c, seed = 1) {
   return result;
 }
 
+
 async function portrait(c) {
   const avatar = path.join(ROOT, "avatar.png");
-  if (!fs.existsSync(avatar)) return "";
+
+  if (!fs.existsSync(avatar)) {
+    console.log("Avatar not found.");
+    return "";
+  }
 
   try {
-    const { data: pixels, info } = await sharp(avatar)
-      .resize(40, 40, { fit: "cover", position: "centre" })
-      .removeAlpha()
-      .raw()
-      .toBuffer({ resolveWithObject: true });
+    const imageBuffer = await sharp(avatar)
+      .resize(320, 320, { fit: "cover", position: "centre" })
+      .png()
+      .toBuffer();
 
-    let result = "";
-    for (let y = 0; y < 40; y++) {
-      for (let x = 0; x < 40; x++) {
-        const i = (y * info.width + x) * info.channels;
-        const brightness = (pixels[i] + pixels[i + 1] + pixels[i + 2]) / 3;
-        const level = Math.max(0, Math.min(4, Math.floor(brightness / 52)));
-        result += `<rect x="${x * 8}" y="${y * 8}" width="6.5" height="6.5" rx="1.5" fill="${c.squares[4 - level]}"/>`;
-      }
-    }
-    return result;
+    const base64 = imageBuffer.toString("base64");
+
+    return `
+      <defs>
+        <clipPath id="avatarClip">
+          <rect x="0" y="0" width="320" height="320" rx="24"/>
+        </clipPath>
+      </defs>
+      <image
+        href="data:image/png;base64,${base64}"
+        x="0"
+        y="0"
+        width="320"
+        height="320"
+        preserveAspectRatio="xMidYMid slice"
+        clip-path="url(#avatarClip)"
+      />
+    `;
   } catch (error) {
-    console.log("Portrait skipped:", error.message);
+    console.log("Portrait error:", error.message);
     return "";
   }
 }
+
 
 async function render() {
   for (const [mode, c] of Object.entries(colors)) {
