@@ -12,6 +12,7 @@ fs.mkdirSync(output, { recursive: true });
 
 const dataPath = path.join(ROOT, "data", "github.json");
 const hasRealData = fs.existsSync(dataPath);
+
 const data = hasRealData
   ? JSON.parse(fs.readFileSync(dataPath))
   : {
@@ -35,16 +36,16 @@ const colors = {
     border: theme.dark.border,
     text: theme.dark.text,
     muted: theme.dark.secondary,
-    accent: "#FF5A5E",
-    squares: ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    accent: "#FF3038",
+    squares: ["#8F3035", "#B94449", "#D9575D", "#F4777C", "#FFADB0"]
   },
   light: {
     bg: theme.light.background,
     border: theme.light.border,
     text: theme.light.text,
     muted: theme.light.secondary,
-    accent: theme.accent,
-    squares: ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    accent: "#C8101E",
+    squares: ["#A83238", "#CF454B", "#E95B62", "#F77D83", "#FFB5B8"]
   }
 };
 
@@ -59,30 +60,6 @@ const rect = (x, y, w, h, fill, r = 5) =>
 const text = (x, y, value, size = 18, fill = "text", weight = 400) =>
   `<text x="${x}" y="${y}" font-size="${size}" fill="var(--${fill})" font-weight="${weight}">${esc(value)}</text>`;
 
-const style = `
-<style>
-:root {
---bg: COLORS.bg;
---border: COLORS.border;
---text: COLORS.text;
---muted: COLORS.muted;
---accent: COLORS.accent;
-}
-* { box-sizing: border-box; }
-text { font-family: 'JetBrains Mono', 'Courier New', monospace; }
-.card { fill:var(--bg); stroke:var(--border); stroke-width:2; }
-.label { fill:var(--muted); font-size:12px; letter-spacing:2px; }
-.square { transform-box:fill-box; transform-origin:center; animation:pop 11s infinite; }
-@keyframes pop {
-0%, 8% { opacity:0; transform:scale(.1); }
-20%, 80% { opacity:1; transform:scale(1); }
-92%,100% { opacity:0; transform:scale(.1); }
-}
-@media (prefers-reduced-motion:reduce) {
-.square { animation:none; opacity:1; transform:none; }
-}
-</style>`.replaceAll("COLORS", "COLORS");
-
 function svg(width, height, body, c) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
 <style>
@@ -94,13 +71,18 @@ text {font-family:'JetBrains Mono','Courier New',monospace}
 .card {fill:var(--bg);stroke:var(--border);stroke-width:2}
 .label {fill:var(--muted);font-size:12px;letter-spacing:2px}
 .square {animation:pop 12s infinite;transform-box:fill-box;transform-origin:center}
+.pixel {animation:pixelReveal 5s ease-out both;transform-box:fill-box;transform-origin:center}
 @keyframes pop {
 0%,8% {opacity:0;transform:scale(.1)}
 20%,80% {opacity:1;transform:scale(1)}
 92%,100% {opacity:0;transform:scale(.1)}
 }
+@keyframes pixelReveal {
+0% {opacity:0;transform:scale(0)}
+100% {opacity:1;transform:scale(1)}
+}
 @media(prefers-reduced-motion:reduce) {
-.square {animation:none;opacity:1;transform:none}
+.square,.pixel {animation:none;opacity:1;transform:none}
 }
 </style>
 ${body}</svg>`;
@@ -119,42 +101,66 @@ function base(width, height, c) {
 
 function squareGrid(x, y, cols, rows, size, gap, c, seed = 1) {
   let result = "";
+
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
       const level = (row * 7 + col * 13 + seed) % 5;
       result += `<rect class="square" style="animation-delay:${(row * cols + col) * .009}s" x="${x + col * (size + gap)}" y="${y + row * (size + gap)}" width="${size}" height="${size}" rx="2" fill="${c.squares[level]}"/>`;
     }
   }
+
   return result;
 }
 
-
-
+// RED PIXEL ART PORTRAIT
 async function portrait(c) {
   const avatar = path.join(ROOT, "avatar.jpeg");
-  if (!fs.existsSync(avatar)) return "";
+
+  if (!fs.existsSync(avatar)) {
+    console.log("Avatar not found:", avatar);
+    return "";
+  }
 
   try {
+    const size = 56;
+
     const { data: pixels, info } = await sharp(avatar)
-      .resize(40, 40, { fit: "cover", position: "centre" })
-      .removeAlpha()
+      .resize(size, size, {
+        fit: "cover",
+        position: "centre"
+      })
+      .grayscale()
+      .normalize()
       .raw()
       .toBuffer({ resolveWithObject: true });
 
     let result = "";
 
-    for (let y = 0; y < 40; y++) {
-      for (let x = 0; x < 40; x++) {
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
         const i = (y * info.width + x) * info.channels;
-        const brightness =
-          (pixels[i] + pixels[i + 1] + pixels[i + 2]) / 3;
+        const brightness = pixels[i];
 
-        const level = Math.max(
-          0,
-          Math.min(4, Math.floor(brightness / 52))
+        const level = Math.min(
+          4,
+          Math.floor(brightness / 51)
         );
 
-        result += `<rect x="${x * 8}" y="${y * 8}" width="6.5" height="6.5" rx="1.5" fill="${c.squares[4 - level]}"/>`;
+        const fill = c.squares[level];
+
+        const delay = ((x + y) * 0.006).toFixed(3);
+
+        result += `
+<rect
+  class="pixel"
+  x="${x * 6}"
+  y="${y * 6}"
+  width="5.5"
+  height="5.5"
+  rx="0.5"
+  fill="${fill}"
+  style="animation-delay:${delay}s"
+/>`;
       }
     }
 
@@ -164,8 +170,6 @@ async function portrait(c) {
     return "";
   }
 }
-
-
 
 async function render() {
   for (const [mode, c] of Object.entries(colors)) {
@@ -181,12 +185,14 @@ async function render() {
     header += text(435, 270, github.role, 20, "muted");
     header += text(435, 310, `⌖ ${github.location}`, 17, "muted");
     header += text(435, 365, "GITHUB PROFILE / DEVELOPER", 13, "accent");
+
     save(`header-${mode}`, 1280, 420, header, c);
 
     // ABOUT
     let aboutCard = base(1280, 300, c);
     aboutCard += text(35, 45, "01 / ABOUT ME", 15, "accent", 700);
     aboutCard += `<path d="M55 85 V245" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 6"/>`;
+
     about.forEach((item, i) => {
       const y = 100 + i * 43;
       aboutCard += `<circle cx="55" cy="${y - 5}" r="5" fill="var(--accent)"/>`;
@@ -194,11 +200,13 @@ async function render() {
       aboutCard += text(330, y, item, 16, "text");
       if (i === 0) aboutCard += text(1030, y, "HEAD -> main", 12, "accent");
     });
+
     save(`about-${mode}`, 1280, 300, aboutCard, c);
 
     // STACK
     let stackCard = base(1280, 240, c);
     stackCard += text(35, 45, "02 / TECHNOLOGY STACK", 15, "accent", 700);
+
     stack.forEach((item, i) => {
       const x = 35 + (i % 8) * 153;
       const y = 75 + Math.floor(i / 8) * 75;
@@ -206,6 +214,7 @@ async function render() {
       stackCard += `<rect class="square" x="${x + 9}" y="${y + 12}" width="10" height="10" rx="2" fill="var(--accent)" style="animation-delay:${i * .1}s"/>`;
       stackCard += text(x + 28, y + 35, item.toUpperCase(), 12, "text", 700);
     });
+
     save(`stack-${mode}`, 1280, 240, stackCard, c);
 
     // STATS
@@ -240,6 +249,7 @@ async function render() {
 
     for (const language of data.languages) {
       const count = Math.round(language.percentage / total * 100);
+
       for (let i = 0; i < count; i++) {
         const x = 25 + (squareIndex % 10) * 18;
         const y = 65 + Math.floor(squareIndex / 10) * 18;
@@ -249,6 +259,7 @@ async function render() {
     }
 
     let legendY = 75;
+
     data.languages.slice(0, 5).forEach(language => {
       lang += `<circle cx="245" cy="${legendY - 4}" r="5" fill="${language.color || c.accent}"/>`;
       lang += text(260, legendY, language.name, 12, "text");
@@ -270,6 +281,7 @@ async function render() {
     streak += text(720, 130, "LONGEST STREAK", 11, "muted");
 
     streak += squareGrid(35, 165, 65, 3, 12, 5, c, 9);
+
     if (!hasRealData) streak += text(1050, 235, "SAMPLE DATA", 10, "accent");
     save(`streak-${mode}`, 1280, 260, streak, c);
 
@@ -278,7 +290,7 @@ async function render() {
     projectTitle += text(35, 58, "06 / SELECTED PROJECTS", 20, "accent", 700);
     save(`projects-heading-${mode}`, 1280, 100, projectTitle, c);
 
-    // FOUR PROJECT CARDS
+    // PROJECT CARDS
     projects.slice(0, 4).forEach((project, i) => {
       let card = base(630, 210, c);
       card += text(25, 45, `PROJECT 0${i + 1}`, 12, "accent");
@@ -292,6 +304,7 @@ async function render() {
     // LINKS
     let social = base(1280, 115, c);
     social += text(30, 35, "07 / FIND ME ONLINE", 12, "accent");
+
     const socialItems = [
       ["GITHUB", links.github],
       ["LINKEDIN", links.linkedin],
@@ -304,6 +317,7 @@ async function render() {
       social += rect(x, 50, 280, 48, c.border, 10);
       social += text(x + 18, 80, label, 14, "text", 700);
     });
+
     save(`links-${mode}`, 1280, 115, social, c);
 
     // FOOTER
@@ -311,6 +325,7 @@ async function render() {
     footer += text(30, 43, "$ git push origin main", 16, "text", 700);
     footer += squareGrid(30, 65, 75, 1, 9, 3, c, 5);
     footer += text(960, 88, "Everything up-to-date", 13, "accent");
+
     save(`footer-${mode}`, 1280, 120, footer, c);
   }
 

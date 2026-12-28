@@ -2,19 +2,24 @@
 <style>
 :root {
 --bg:#140A0B;--border:#2E1A1C;--text:#FBF3EC;
---muted:#A98F8B;--accent:#FF5A5E;
+--muted:#A98F8B;--accent:#FF3038;
 }
 text {font-family:'JetBrains Mono','Courier New',monospace}
 .card {fill:var(--bg);stroke:var(--border);stroke-width:2}
 .label {fill:var(--muted);font-size:12px;letter-spacing:2px}
 .square {animation:pop 12s infinite;transform-box:fill-box;transform-origin:center}
+.pixel {animation:pixelReveal 5s ease-out both;transform-box:fill-box;transform-origin:center}
 @keyframes pop {
 0%,8% {opacity:0;transform:scale(.1)}
 20%,80% {opacity:1;transform:scale(1)}
 92%,100% {opacity:0;transform:scale(.1)}
 }
+@keyframes pixelReveal {
+0% {opacity:0;transform:scale(0)}
+100% {opacity:1;transform:scale(1)}
+}
 @media(prefers-reduced-motion:reduce) {
-.square {animation:none;opacity:1;transform:none}
+.square,.pixel {animation:none;opacity:1;transform:none}
 }
 </style>
-<rect class="card" x="1" y="1" width="628" height="338" rx="20"/><text x="25" y="42" font-size="15" fill="var(--accent)" font-weight="700">03 / GITHUB STATS</text><rect x="25" y="169.13389943631756" width="75" height="90.86610056368245" rx="5" fill="#9A1218"/><text x="25" y="285" font-size="17" fill="var(--text)" font-weight="700">24</text><text x="25" y="310" font-size="9" fill="var(--muted)" font-weight="400">COMMITS</text><rect x="144" y="197.9742368864439" width="75" height="62.02576311355612" rx="5" fill="#9A1218"/><text x="144" y="285" font-size="17" fill="var(--text)" font-weight="700">8</text><text x="144" y="310" font-size="9" fill="var(--muted)" font-weight="400">PULL REQUESTS</text><rect x="263" y="209.42016872506315" width="75" height="50.579831274936836" rx="5" fill="#9A1218"/><text x="263" y="285" font-size="17" fill="var(--text)" font-weight="700">5</text><text x="263" y="310" font-size="9" fill="var(--muted)" font-weight="400">ISSUES</text><rect x="382" y="187.59368210005562" width="75" height="72.40631789994438" rx="5" fill="#9A1218"/><text x="382" y="285" font-size="17" fill="var(--text)" font-weight="700">12</text><text x="382" y="310" font-size="9" fill="var(--muted)" font-weight="400">STARS</text><rect x="501" y="205.0686273990733" width="75" height="54.93137260092669" rx="5" fill="#9A1218"/><text x="501" y="285" font-size="17" fill="var(--text)" font-weight="700">6</text><text x="501" y="310" font-size="9" fill="var(--muted)" font-weight="400">REPOSITORIES</text><text x="440" y="325" font-size="10" fill="var(--accent)" font-weight="400">SAMPLE DATA</text></svg>
+<rect class="card" x="1" y="1" width="628" height="338" rx="20"/><text x="25" y="42" font-size="15" fill="var(--accent)" font-weight="700">03 / GITHUB STATS</text><rect x="25" y="169.13389943631756" width="75" height="90.86610056368245" rx="5" fill="#D9575D"/><text x="25" y="285" font-size="17" fill="var(--text)" font-weight="700">24</text><text x="25" y="310" font-size="9" fill="var(--muted)" font-weight="400">COMMITS</text><rect x="144" y="197.9742368864439" width="75" height="62.02576311355612" rx="5" fill="#D9575D"/><text x="144" y="285" font-size="17" fill="var(--text)" font-weight="700">8</text><text x="144" y="310" font-size="9" fill="var(--muted)" font-weight="400">PULL REQUESTS</text><rect x="263" y="209.42016872506315" width="75" height="50.579831274936836" rx="5" fill="#D9575D"/><text x="263" y="285" font-size="17" fill="var(--text)" font-weight="700">5</text><text x="263" y="310" font-size="9" fill="var(--muted)" font-weight="400">ISSUES</text><rect x="382" y="187.59368210005562" width="75" height="72.40631789994438" rx="5" fill="#D9575D"/><text x="382" y="285" font-size="17" fill="var(--text)" font-weight="700">12</text><text x="382" y="310" font-size="9" fill="var(--muted)" font-weight="400">STARS</text><rect x="501" y="205.0686273990733" width="75" height="54.93137260092669" rx="5" fill="#D9575D"/><text x="501" y="285" font-size="17" fill="var(--text)" font-weight="700">6</text><text x="501" y="310" font-size="9" fill="var(--muted)" font-weight="400">REPOSITORIES</text><text x="440" y="325" font-size="10" fill="var(--accent)" font-weight="400">SAMPLE DATA</text></svg>

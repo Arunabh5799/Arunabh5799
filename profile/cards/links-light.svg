@@ -2,19 +2,24 @@
 <style>
 :root {
 --bg:#FBF3EC;--border:#EAD3CC;--text:#1E0B0C;
---muted:#7A5E5A;--accent:#E1141A;
+--muted:#7A5E5A;--accent:#C8101E;
 }
 text {font-family:'JetBrains Mono','Courier New',monospace}
 .card {fill:var(--bg);stroke:var(--border);stroke-width:2}
 .label {fill:var(--muted);font-size:12px;letter-spacing:2px}
 .square {animation:pop 12s infinite;transform-box:fill-box;transform-origin:center}
+.pixel {animation:pixelReveal 5s ease-out both;transform-box:fill-box;transform-origin:center}
 @keyframes pop {
 0%,8% {opacity:0;transform:scale(.1)}
 20%,80% {opacity:1;transform:scale(1)}
 92%,100% {opacity:0;transform:scale(.1)}
 }
+@keyframes pixelReveal {
+0% {opacity:0;transform:scale(0)}
+100% {opacity:1;transform:scale(1)}
+}
 @media(prefers-reduced-motion:reduce) {
-.square {animation:none;opacity:1;transform:none}
+.square,.pixel {animation:none;opacity:1;transform:none}
 }
 </style>
 <rect class="card" x="1" y="1" width="1278" height="113" rx="20"/><text x="30" y="35" font-size="12" fill="var(--accent)" font-weight="400">07 / FIND ME ONLINE</text><rect x="30" y="50" width="280" height="48" rx="10" fill="#EAD3CC"/><text x="48" y="80" font-size="14" fill="var(--text)" font-weight="700">GITHUB</text><rect x="335" y="50" width="280" height="48" rx="10" fill="#EAD3CC"/><text x="353" y="80" font-size="14" fill="var(--text)" font-weight="700">LINKEDIN</text><rect x="640" y="50" width="280" height="48" rx="10" fill="#EAD3CC"/><text x="658" y="80" font-size="14" fill="var(--text)" font-weight="700">INSTAGRAM</text><rect x="945" y="50" width="280" height="48" rx="10" fill="#EAD3CC"/><text x="963" y="80" font-size="14" fill="var(--text)" font-weight="700">EMAIL</text></svg>
