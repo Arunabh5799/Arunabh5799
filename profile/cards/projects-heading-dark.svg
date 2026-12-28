@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="100" viewBox="0 0 1280 100">
+<style>
+:root {
+--bg:#140A0B;--border:#2E1A1C;--text:#FBF3EC;
+--muted:#A98F8B;--accent:#FF5A5E;
+}
+text {font-family:'JetBrains Mono','Courier New',monospace}
+.card {fill:var(--bg);stroke:var(--border);stroke-width:2}
+.label {fill:var(--muted);font-size:12px;letter-spacing:2px}
+.square {animation:pop 12s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pop {
+0%,8% {opacity:0;transform:scale(.1)}
+20%,80% {opacity:1;transform:scale(1)}
+92%,100% {opacity:0;transform:scale(.1)}
+}
+@media(prefers-reduced-motion:reduce) {
+.square {animation:none;opacity:1;transform:none}
+}
+</style>
+<rect class="card" x="1" y="1" width="1278" height="98" rx="20"/><text x="35" y="58" font-size="20" fill="var(--accent)" font-weight="700">06 / SELECTED PROJECTS</text></svg>

@@ -1,0 +1,64 @@
+
+{
+  "github": {
+    "username": "Arunabh5799",
+    "name": "Arunabh",
+    "role": "Developer | Computer Science Student",
+    "location": "Bhubaneswar, India"
+  },
+  "about": [
+    "Building and contributing to MLSA-CENTRAL",
+    "Learning Go, Angular and backend development",
+    "Working with C, Python and JavaScript",
+    "Started my development journey in 2024"
+  ],
+  "stack": [
+    "c",
+    "python",
+    "go",
+    "javascript",
+    "angular",
+    "nodejs",
+    "html5",
+    "css3",
+    "git",
+    "github"
+  ],
+  "projects": [
+    {
+      "name": "MLSA-CENTRAL",
+      "link": "https://github.com/TAPANANSHUTRIPATHY/MLSA-CENTRAL",
+      "description": "A centralized platform for Microsoft Learn Student Ambassadors.",
+      "language": "Go",
+      "tags": ["Backend", "Go", "Community"]
+    },
+    {
+      "name": "Weather Dashboard",
+      "link": "",
+      "description": "A weather dashboard project.",
+      "language": "JavaScript",
+      "tags": ["Frontend", "Weather"]
+    }
+  ],
+  "links": {
+    "github": "https://github.com/Arunabh5799",
+    "linkedin": "",
+    "instagram": "",
+    "email": ""
+  },
+  "theme": {
+    "accent": "#E1141A",
+    "light": {
+      "background": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A"
+    },
+    "dark": {
+      "background": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240">
+<style>
+:root {
+--bg:#FBF3EC;--border:#EAD3CC;--text:#1E0B0C;
+--muted:#7A5E5A;--accent:#E1141A;
+}
+text {font-family:'JetBrains Mono','Courier New',monospace}
+.card {fill:var(--bg);stroke:var(--border);stroke-width:2}
+.label {fill:var(--muted);font-size:12px;letter-spacing:2px}
+.square {animation:pop 12s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pop {
+0%,8% {opacity:0;transform:scale(.1)}
+20%,80% {opacity:1;transform:scale(1)}
+92%,100% {opacity:0;transform:scale(.1)}
+}
+@media(prefers-reduced-motion:reduce) {
+.square {animation:none;opacity:1;transform:none}
+}
+</style>
+<rect class="card" x="1" y="1" width="1278" height="238" rx="20"/><text x="35" y="45" font-size="15" fill="var(--accent)" font-weight="700">02 / TECHNOLOGY STACK</text><rect x="35" y="75" width="135" height="58" rx="10" fill="#EAD3CC"/><rect class="square" x="44" y="87" width="10" height="10" rx="2" fill="var(--accent)" style="animation-delay:0s"/><text x="63" y="110" font-size="12" fill="var(--text)" font-weight="700">C</text><rect x="188" y="75" width="135" height="58" rx="10" fill="#EAD3CC"/><rect class="square" x="197" y="87" width="10" height="10" rx="2" fill="var(--accent)" style="animation-delay:0.1s"/><text x="216" y="110" font-size="12" fill="var(--text)" font-weight="700">PYTHON</text><rect x="341" y="75" width="135" height="58" rx="10" fill="#EAD3CC"/><rect class="square" x="350" y="87" width="10" height="10" rx="2" fill="var(--accent)" style="animation-delay:0.2s"/><text x="369" y="110" font-size="12" fill="var(--text)" font-weight="700">GO</text><rect x="494" y="75" width="135" height="58" rx="10" fill="#EAD3CC"/><rect class="square" x="503" y="87" width="10" height="10" rx="2" fill="var(--accent)" style="animation-delay:0.30000000000000004s"/><text x="522" y="110" font-size="12" fill="var(--text)" font-weight="700">JAVASCRIPT</text><rect x="647" y="75" width="135" height="58" rx="10" fill="#EAD3CC"/><rect class="square" x="656" y="87" width="10" height="10" rx="2" fill="var(--accent)" style="animation-delay:0.4s"/><text x="675" y="110" font-size="12" fill="var(--text)" font-weight="700">ANGULAR</text><rect x="800" y="75" width="135" height="58" rx="10" fill="#EAD3CC"/><rect class="square" x="809" y="87" width="10" height="10" rx="2" fill="var(--accent)" style="animation-delay:0.5s"/><text x="828" y="110" font-size="12" fill="var(--text)" font-weight="700">NODEJS</text><rect x="953" y="75" width="135" height="58" rx="10" fill="#EAD3CC"/><rect class="square" x="962" y="87" width="10" height="10" rx="2" fill="var(--accent)" style="animation-delay:0.6000000000000001s"/><text x="981" y="110" font-size="12" fill="var(--text)" font-weight="700">HTML5</text><rect x="1106" y="75" width="135" height="58" rx="10" fill="#EAD3CC"/><rect class="square" x="1115" y="87" width="10" height="10" rx="2" fill="var(--accent)" style="animation-delay:0.7000000000000001s"/><text x="1134" y="110" font-size="12" fill="var(--text)" font-weight="700">CSS3</text><rect x="35" y="150" width="135" height="58" rx="10" fill="#EAD3CC"/><rect class="square" x="44" y="162" width="10" height="10" rx="2" fill="var(--accent)" style="animation-delay:0.8s"/><text x="63" y="185" font-size="12" fill="var(--text)" font-weight="700">GIT</text><rect x="188" y="150" width="135" height="58" rx="10" fill="#EAD3CC"/><rect class="square" x="197" y="162" width="10" height="10" rx="2" fill="var(--accent)" style="animation-delay:0.9s"/><text x="216" y="185" font-size="12" fill="var(--text)" font-weight="700">GITHUB</text></svg>

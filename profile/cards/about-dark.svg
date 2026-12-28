@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300">
+<style>
+:root {
+--bg:#140A0B;--border:#2E1A1C;--text:#FBF3EC;
+--muted:#A98F8B;--accent:#FF5A5E;
+}
+text {font-family:'JetBrains Mono','Courier New',monospace}
+.card {fill:var(--bg);stroke:var(--border);stroke-width:2}
+.label {fill:var(--muted);font-size:12px;letter-spacing:2px}
+.square {animation:pop 12s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pop {
+0%,8% {opacity:0;transform:scale(.1)}
+20%,80% {opacity:1;transform:scale(1)}
+92%,100% {opacity:0;transform:scale(.1)}
+}
+@media(prefers-reduced-motion:reduce) {
+.square {animation:none;opacity:1;transform:none}
+}
+</style>
+<rect class="card" x="1" y="1" width="1278" height="298" rx="20"/><text x="35" y="45" font-size="15" fill="var(--accent)" font-weight="700">01 / ABOUT ME</text><path d="M55 85 V245" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 6"/><circle cx="55" cy="95" r="5" fill="var(--accent)"/><text x="85" y="100" font-size="13" fill="var(--muted)" font-weight="400">commit 0001</text><text x="330" y="100" font-size="16" fill="var(--text)" font-weight="400">Building and contributing to MLSA-CENTRAL</text><text x="1030" y="100" font-size="12" fill="var(--accent)" font-weight="400">HEAD -&gt; main</text><circle cx="55" cy="138" r="5" fill="var(--accent)"/><text x="85" y="143" font-size="13" fill="var(--muted)" font-weight="400">commit 0002</text><text x="330" y="143" font-size="16" fill="var(--text)" font-weight="400">Learning Go, Angular and backend development</text><circle cx="55" cy="181" r="5" fill="var(--accent)"/><text x="85" y="186" font-size="13" fill="var(--muted)" font-weight="400">commit 0003</text><text x="330" y="186" font-size="16" fill="var(--text)" font-weight="400">Working with C, Python and JavaScript</text><circle cx="55" cy="224" r="5" fill="var(--accent)"/><text x="85" y="229" font-size="13" fill="var(--muted)" font-weight="400">commit 0004</text><text x="330" y="229" font-size="16" fill="var(--text)" font-weight="400">Started my development journey in 2024</text></svg>

@@ -1,0 +1,26 @@
+{
+  "name": "arunabh5799",
+  "version": "1.0.0",
+  "description": "<!--\r **Arunabh5799/Arunabh5799** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Arunabh5799/Arunabh5799.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Arunabh5799/Arunabh5799/issues"
+  },
+  "homepage": "https://github.com/Arunabh5799/Arunabh5799#readme",
+  "dependencies": {
+    "sharp": "0.35.6",
+    "simple-icons": "16.42.0",
+    "subset-font": "2.10.0"
+  }
+}
