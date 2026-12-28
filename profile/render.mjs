@@ -129,43 +129,42 @@ function squareGrid(x, y, cols, rows, size, gap, c, seed = 1) {
 }
 
 
-async function portrait(c) {
-  const avatar = path.join(ROOT, "avatar.png");
 
-  if (!fs.existsSync(avatar)) {
-    console.log("Avatar not found.");
-    return "";
-  }
+async function portrait(c) {
+  const avatar = path.join(ROOT, "avatar.jpeg");
+  if (!fs.existsSync(avatar)) return "";
 
   try {
-    const imageBuffer = await sharp(avatar)
-      .resize(320, 320, { fit: "cover", position: "centre" })
-      .png()
-      .toBuffer();
+    const { data: pixels, info } = await sharp(avatar)
+      .resize(40, 40, { fit: "cover", position: "centre" })
+      .removeAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
 
-    const base64 = imageBuffer.toString("base64");
+    let result = "";
 
-    return `
-      <defs>
-        <clipPath id="avatarClip">
-          <rect x="0" y="0" width="320" height="320" rx="24"/>
-        </clipPath>
-      </defs>
-      <image
-        href="data:image/png;base64,${base64}"
-        x="0"
-        y="0"
-        width="320"
-        height="320"
-        preserveAspectRatio="xMidYMid slice"
-        clip-path="url(#avatarClip)"
-      />
-    `;
+    for (let y = 0; y < 40; y++) {
+      for (let x = 0; x < 40; x++) {
+        const i = (y * info.width + x) * info.channels;
+        const brightness =
+          (pixels[i] + pixels[i + 1] + pixels[i + 2]) / 3;
+
+        const level = Math.max(
+          0,
+          Math.min(4, Math.floor(brightness / 52))
+        );
+
+        result += `<rect x="${x * 8}" y="${y * 8}" width="6.5" height="6.5" rx="1.5" fill="${c.squares[4 - level]}"/>`;
+      }
+    }
+
+    return result;
   } catch (error) {
     console.log("Portrait error:", error.message);
     return "";
   }
 }
+
 
 
 async function render() {
